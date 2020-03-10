@@ -10,7 +10,19 @@ Par la suite vous voudrez probablement utiliser le simulateur avec la UI (c'est 
 
 -  Faire tourner un simulateur (je vous conseille soit jMAVSim, soit gazebo) avec QGroundControl pour vous familiariser avec PX4 (décoller, planifier une mission, etc). J'ai mis un lien docker dans mon précédent e-mail pour faire tourner gazebo sans interface graphique.
 - Si vous voulez faire tourner un simulateur en mode graphique, il vous faudra compiler PX4. Nous avons un guide pour ça: https://dev.px4.io/master/en/setup/dev_env.html. La plupart des devs PX4 sont sur Linux, ensuite macOS, et finalement Windows.
-- Faire tourner les exemples Java: https://github.com/mavlink/MAVSDK-Java/tree/master/examples/java-client. Il se peut que la documentation ne soit pas claire, donc n'hésitez pas à me dire si vous avez des problèmes.
+
+## Faire tourner les exemples Java: 
+
+- https://github.com/mavlink/MAVSDK-Java/tree/master/examples/java-client. Il se peut que la documentation ne soit pas claire, donc n'hésitez pas à me dire si vous avez des problèmes.
+- il faut démarrer `mavsdk_server -p 50051` manuellement. Sur Ubuntu, il faut récupérer l'exécutable `mavsdk_server` sur la page de releases
+https://github.com/mavlink/mavsdk/releases et prendre "mavsdk_server_manylinux1" dans les assets de la dernière release, ça devrait marcher sur la plupart des Linux
+- Pour faire tourner l'exemple : 
+    - Lancer QGroundControl
+    - Lancer l'image headless de gazebo (docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1) (Il ne 
+      faut pas lancer avec une localisation perso, sinon l'exemple runMission ne marche pas)
+    - Lancer le server avec la commande ./mavsdk_server_manylinux1 -p 50051
+    - Et lancer l'exemple voulu ./gradlew runMission ou setRtlAltitude ou takeoffAndLand
+
 - Faire tourner l'exemple Android: https://github.com/mavlink/MAVSDK-Java/tree/master/examples/android-client.
 - Checker les libs de cartes. Dans l'exemple Android, j'utilise Mapbox, mais il y a d'autres solutions (Here, Leaflet, Google Maps, ...). De mon expérience, des points importants sont:
     - Est-ce que la lib permet d'accéder à l'altitude d'un point GPS?
