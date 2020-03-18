@@ -35,6 +35,7 @@ https://github.com/mavlink/mavsdk/releases et prendre "mavsdk_server_manylinux1"
         l'exemple :  
               - https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L45 où à la place de BACKEND_IP_ADDRESS, il 
                 faut mettre l'addresse IP de sa propre machine
+
               - Mettre en commentaire ces lignes https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L91-L94
 
 ## Compréhension des composants
