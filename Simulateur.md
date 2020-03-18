@@ -23,9 +23,27 @@ https://github.com/mavlink/mavsdk/releases et prendre "mavsdk_server_manylinux1"
     - Lancer le server avec la commande `./mavsdk_server_manylinux1 -p 50051`
     - Et lancer l'exemple voulu `./gradlew runMission` ou `setRtlAltitude` ou `takeoffAndLand`
 
+## Faire tourner l'exemple Android
+
+- https://github.com/mavlink/MAVSDK-Java/tree/master/examples/android-client.
+- Lancer QGroundControl
+- Lancer l'image headless de gazebo (comme pour l'exemple Java jusqu'ici)
+- Pour le serveur `mavsdk_server`, il y a 2 possibilités : 
+     1. Faire tourner le serveur sur le téléphone (ce qu'on devra faire à terme j'imagine), pour cela il 
+        faudra s'assurer d'avoir Le simulateur en arm64 et un telephone arm64 
+     2. Faire tourner le serveur sur sa machine, pour cela, il faut changer quelques lignes de code dans 
+        l'exemple :  
+              - https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L45 où à la place de BACKEND_IP_ADDRESS, il 
+                faut mettre l'addresse IP de sa propre machine
+              - Mettre en commentaire ces lignes https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L91-L94
+
+## Compréhension des composants
+
+Pour comprendre les composants : SITL/drone parle en MAVLink avec mavsdk_server, et MAVSDK-Java parle avec mavsdk-server. Ce sont 3 composants différents, qui peuvent tourner soit sur le drone, soit sur l'ordi, soit sur le natel (chacun tourne ou il veut).
+Une fois compris ça, normalement ça devrait être clair quelle est la différence entre l'exemple java et l'exemple Android. L'exemple Java ne fait tourner que MAVSDK-Java, alors que l'app Android fait tourner mavsdk_server sur le téléphone. Le reste, c'est pareil.
+
 ## Autres Infos
 
-- Faire tourner l'exemple Android: https://github.com/mavlink/MAVSDK-Java/tree/master/examples/android-client.
 - Checker les libs de cartes. Dans l'exemple Android, j'utilise Mapbox, mais il y a d'autres solutions (Here, Leaflet, Google Maps, ...). De mon expérience, des points importants sont:
     - Est-ce que la lib permet d'accéder à l'altitude d'un point GPS?
     - Comment dessiner sur la carte? Par exemple vous allez probablement vouloir dessiner la trace du drone, ou les lignes qu'il va suivre, ou encore afficher un polygone que l'utilisateur peut modifier pour sélectionner une région sur la carte.
