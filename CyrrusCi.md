@@ -46,7 +46,8 @@ connected_check_task:
     - ./cc-test-reporter upload-coverage
 ```
 
-This code is configure to use CodeClimate. In order to configure the `CodeCLimate Repport Key` you need to go to https://cirrus-ci.com/ and then in your corresponding repo.
+## Code Climate
+This code is configure to use CodeClimate. In order to configure the `CodeClimate Repport Key` you need to go to https://cirrus-ci.com/ and then in your corresponding repo.
 
 There you can access to settings and encrypt some values. The things you need to do is to past your acces code of CodeClimate and encrypt it. Once you have your new string which should respect this format `ENCRYPTED[437c27bfb64040626acf7f420701b9391f80e46bcdc9b1a11f5a8a8ed35ee5f66576f7289bb71ff7e18c822219e8a620]` then replace the value of the variable `CC_TEST_REPORTER_ID` in `.cirrus.yml` with you own generated key.
 
