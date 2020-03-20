@@ -58,3 +58,18 @@ Une fois compris ça, normalement ça devrait être clair quelle est la différe
 - Vous pourriez entendre parler de APM ou "Ardupilot". C'est un "concurrent" open source à PX4. Donc vraiment un projet similaire, qui parle aussi MAVLink, mais qui n'est pas PX4 :-).
 - QGroundControl est la "ground control station" officielle pour les drones PX4 et APM, faite en Qt et multi-plateforme.
 - Pas mal de drones aujourd'hui ont aussi un "companion computer". C'est en général une board (genre raspberry pi) qui fait tourner Linux pour faire des trucs. Le companion computer est connecté au FCU (flight controller unit). Par exemple, vous pourriez avoir un companion puissant qui reçoit les informations des caméras autour du drone pour calculer l'évitement d'obstacles, et qui envoie les ordres de trajectoire au FCU, qui ne s'occupe que du vol (et pas du calcul d'obstacles depuis les caméras).
+
+
+## Windows - installation et build sous docker
+
+- À l'heure où j'écris, il n'existe pas de build en ligne pour windows, mais j'ai regardé avec Jonas pour qu'il le publie. Du coup, voici les instructions pour le faire manuellement.
+
+1) Lancer docker et clic droit-> settings sur l'icône dans la barre des tâches. Dans le menu Ressources qui apparaît, augmenter la quantité de RAM allouée à la VM qui fait tourner Docker ; s'il y en a pas assez, le build échouera.
+
+2) Ouvrir le terminal et `docker build -t add-windows https://github.com/jonasvautherin/px4-gazebo-headless.git#add-windows`
+
+3) Une fois le build terminé, il ne fonctionne pas à cause d'un problème de retour à la ligne. Pour ce faire, `docker run --rm -it --entrypoint bash add-windows`
+
+4) Dans le terminal bash qui s'ouvre, `apt install vim`, puis `vim /root/edit_rcS.bash`entrer la commande `:w ++ff=unix` pour remplacer les retours à la ligne, puis `:x`pour sauver. Ensuite, `vim /root/entrypoint.sh` et répéter l'opération.
+
+5) Lancer le simulateur avec `bash entrypoint.sh`
