@@ -1,4 +1,4 @@
-# Why change to cyrrusCi ?
+# Why change to cirrusCi ?
 
 This projects needs to display offline map so we decided to use MapBox because the api of Google Maps doesn't provide this functionnality. MapBox is a free api which on the contrary provide this feature and much more but is working with OpenGL behind the scene.
 
