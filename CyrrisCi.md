@@ -1,0 +1,60 @@
+# Pourquoi changer à CirrusCI
+
+This projects needs to display offline map so we decided to use MapBox because the api of Google Maps doesn't provide this functionnality. MapBox is a free api which on the contrary provide this feature and much more but is working with OpenGL behind the scene.
+
+The "problem" with this product is that it uses some c++ code internally and therefore requires NDK and some hardware acceleration to work. In the case where you want to test your code you then need a Ci/CD plateform which supports Hardware Acceleration otherwise it's not possible to test your which interract with MapBox.
+
+The previous CI/CD plateform we used "Travis" doesn't offer this possibility yet and therefore it was not possible for us to test our which represent a big part of our project. The solution we have found is to use CirrusCI, this CI/CD doesn't have this restriction and there for enable us to fully test our code which is what we wanted.
+
+# Tutorial to configure it
+
+First create the file `.cirrus.yml` the copy past the following code:
+
+```yml
+connected_check_task:
+  name: Run Android instrumented tests
+  env:
+    API_LEVEL: 28
+    TARGET: default
+    ARCH: x86
+    CC_TEST_REPORTER_ID: ENCRYPTED[437c27bfb64040626acf7f420701b9391f80e46bcdc9b1a11f5a8a8ed35ee5f66576f7289bb71ff7e18c822219e8a620]
+  container:
+    image: reactivecircus/android-emulator-28:latest
+    kvm: true
+    cpu: 8
+    memory: 24G
+  create_device_script:
+    echo no | avdmanager create avd --force --name "api-${API_LEVEL}" --abi "${TARGET}/${ARCH}" --package "system-images;android-${API_LEVEL};${TARGET};${ARCH}"
+  start_emulator_background_script:
+    $ANDROID_HOME/emulator/emulator -avd "api-${API_LEVEL}" -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+  wait_for_emulator_script:
+    adb wait-for-device shell 'while [[ -z $(getprop sys.boot_completed) ]]; do sleep 3; done; input keyevent 82'
+  disable_animations_script: |
+    adb shell settings put global window_animation_scale 0.0
+    adb shell settings put global transition_animation_scale 0.0
+    adb shell settings put global animator_duration_scale 0.0
+  prepare_codeclimate_script:
+    - curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > ./cc-test-reporter
+    - chmod +x ./cc-test-reporter
+    - ./cc-test-reporter before-build
+  run_instrumented_tests_script:
+    ./gradlew build connectedCheck jacocoTestReport
+  report_codeclimate_script:
+    # Report test coverage to Code Climate
+    - export JACOCO_SOURCE_PATH=app/src/main/java/
+    - ./cc-test-reporter format-coverage ./app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml --input-type jacoco
+    - ./cc-test-reporter upload-coverage
+```
+
+This code is configure to use CodeClimate. In order to configure the `CodeCLimate Repport Key` you need to go to https://cirrus-ci.com/ and then in your corresponding repo.
+
+There you can access to settings and encrypt some values. The things you need to do is to past your acces code of CodeClimate and encrypt it. Once you have your new string which should respect this format `ENCRYPTED[437c27bfb64040626acf7f420701b9391f80e46bcdc9b1a11f5a8a8ed35ee5f66576f7289bb71ff7e18c822219e8a620]` then replace the value of the variable `CC_TEST_REPORTER_ID` in `.cirrus.yml` with you own generated key.
+
+## Configure branch review
+
+The settings for build succes is almost identically to Travis, go to your Github repo then settings and branches. There you can edit your master settings by unchecking the travis check and enable `Run Android instrumented tests` (Do not enable `CirrusCi`).
+
+## Badges
+
+All documentation for badges is available here:
+- https://cirrus-ci.org/guide/writing-tasks/#badges-in-markdown
