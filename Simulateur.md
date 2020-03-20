@@ -60,7 +60,11 @@ Une fois compris ça, normalement ça devrait être clair quelle est la différe
 - Pas mal de drones aujourd'hui ont aussi un "companion computer". C'est en général une board (genre raspberry pi) qui fait tourner Linux pour faire des trucs. Le companion computer est connecté au FCU (flight controller unit). Par exemple, vous pourriez avoir un companion puissant qui reçoit les informations des caméras autour du drone pour calculer l'évitement d'obstacles, et qui envoie les ordres de trajectoire au FCU, qui ne s'occupe que du vol (et pas du calcul d'obstacles depuis les caméras).
 
 
-## Windows - installation et build sous docker
+## Windows - installation sous docker
+
+`docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
+
+### Méthode obsolète avec build manuel
 
 - À l'heure où j'écris, il n'existe pas de build en ligne pour windows, mais j'ai regardé avec Jonas pour qu'il le publie. Du coup, voici les instructions pour le faire manuellement.
 
