@@ -8,7 +8,7 @@ The previous CI/CD plateform we used "Travis" doesn't offer this possibility yet
 
 # Tutorial to configure it
 
-First create the file `.cirrus.yml` the copy past the following code:
+First create the file `.cirrus.yml` and then copy past the following code:
 
 ```yml
 connected_check_task:
