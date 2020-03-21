@@ -59,3 +59,17 @@ The settings for build succes is almost identically to Travis, go to your Github
 
 All documentation for badges is available here:
 - https://cirrus-ci.org/guide/writing-tasks/#badges-in-markdown
+
+## Speeding up your builds
+
+It possible to speed up you build by updating your file `gradle.properties` and adding the following properties :
+
+```properties
+org.gradle.jvmargs=-Dfile.encoding=UTF-8
+org.gradle.daemon=true
+org.gradle.caching=true
+org.gradle.parallel=true
+#org.gradle.configureondemand=true
+```
+
+Ths last property may not be relevant for all projects.
