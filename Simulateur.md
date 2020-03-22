@@ -62,7 +62,13 @@ Une fois compris ça, normalement ça devrait être clair quelle est la différe
 
 ## Windows - installation sous docker
 
+### Avec Docker (Windows Pro ou entreprise)
+
 `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
+
+### Avec Docker Toolbox (version obsolète, mais Docker n'est plus que supporté sur Windows Pro)
+
+`docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1 10.0.2.2 10.0.2.2`
 
 ### Méthode obsolète avec build manuel
 
