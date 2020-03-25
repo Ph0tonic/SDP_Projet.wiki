@@ -32,5 +32,5 @@ Go to https://github.com/mavlink/mavsdk/releases and download the server that su
    - On Linux: `docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1`
    - On Windows with docker: `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
    - On Windows with docker toolbox: `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1 10.0.2.2 10.0.2.2`
-3. Run MavLink on port 50051: `./mavsdk_server* -p 50051`. Note that the name of the mavsdk server might be slightly different than in this example.
+3. Run the MavLink server on port 50051: `./mavsdk_server* -p 50051`. Note that the name of the mavsdk server might be slightly different than in this example.
 4. Run our app
