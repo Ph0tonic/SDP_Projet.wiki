@@ -1,4 +1,4 @@
-**For Additional info only, to get started see [HERE](Setting-everything-up)**
+**For Additional info only, to get started see [HERE](Setting-everything-up) !**
 
 ## Infos utiles pour l'installation du simulateur
 
