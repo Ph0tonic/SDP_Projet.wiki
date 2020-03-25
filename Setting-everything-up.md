@@ -10,13 +10,15 @@ The setup that we use consists of three components that work together:
 Simply go to http://qgroundcontrol.com/ and run the installer that fits your OS.
 
 ## Installing PX4
-We use PX4 in headless mode in a docker container. To run it on linux, use:
+We use PX4 in headless mode in a docker container. 
+
+To run it on **linux**, use:
 `docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1`
 
-On windows, if you have windows pro and can run docker:
+On **windows**, if you have **windows pro** and **can run docker**:
 `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
 
-If you do not and have to use docker toolbox, use
+If you do have **Windows** and have to use **docker toolbox** instead of docker, use
 `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1 10.0.2.2 10.0.2.2`
 
 ## Installing the MavLink server
