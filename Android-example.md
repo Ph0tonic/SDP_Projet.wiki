@@ -14,6 +14,5 @@ Récupérer le repo https://github.com/mavlink/MAVSDK-Java/tree/master/examples/
         l'exemple :  
               - [ici](https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L45), à la place de BACKEND_IP_ADDRESS, il 
                 faut mettre l'addresse IP de sa propre machine
-
-              - Mettre en commentaire ces [lignes](https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L91-L94)
+             - Mettre en commentaire ces [lignes](https://github.com/mavlink/MAVSDK-Java/blob/master/examples/android-client/app/src/main/java/io/mavsdk/androidclient/MapsActivity.java#L91-L94)
 
