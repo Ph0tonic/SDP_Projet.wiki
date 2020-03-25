@@ -1,0 +1,28 @@
+The setup that we use consists of three components that work together:
+1. **QGroundControl** is the control tower of the setup. You can see the drone's position and issue simple commands to it. We will refer to it as QGC in this wiki.
+2. **PX4** is the simulator. It simulates the behaviour of the drone.
+3. The **MavLink server** is the connection between the instructions issued by the app and the commands sent to the drone (or the simulator).
+4. **Fly2Find** is our app. It connects and talks to the MavLink server.
+
+# Getting all components for your OS
+
+## Installing QGroundControl
+Simply go to http://qgroundcontrol.com/ and run the installer that fits your OS.
+
+## Installing PX4
+We use PX4 in headless mode in a docker container. To run it on linux, use:
+`docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1`
+
+On windows the command is slightly different:
+`docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
+
+## Installing the MavLink server
+Go to https://github.com/mavlink/mavsdk/releases and download the server that suits your machine.
+
+# Making the setup run
+
+1. Run QGC: simply launch the program.
+2. Run PX4 
+   - On linux: `docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1`
+   - On Windows: `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
+3. Run MavLink on port 50051: `./mavsdk_server* -p 50051`. Note that the name of the mavsdk server might be slightly different than in this example.
