@@ -5,8 +5,11 @@
 https://github.com/mavlink/mavsdk/releases et prendre "mavsdk_server_manylinux1" dans les assets de la dernière release, ça devrait marcher sur la plupart des Linux
 - Pour faire tourner l'exemple : 
     - Lancer QGroundControl
-    - Lancer l'image headless de gazebo (`docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1`) (Il 
-      ne faut pas lancer avec une localisation perso, sinon l'exemple runMission ne marche pas)
+    - Lancer l'image headless de gazebo 
+          - On Linux: `docker run --rm -it jonasvautherin/px4-gazebo-headless:v1.10.1`
+          - On Windows with docker: `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1`
+          - On Windows with docker toolbox: `docker run --rm -it jonasvautherin/px4-gazebo-headless:1.10.1 
+            10.0.2.2 10.0.2.2`
     - Lancer le server avec la commande `./mavsdk_server_manylinux1 -p 50051`
     - Et lancer l'exemple voulu `./gradlew runMission` ou `setRtlAltitude` ou `takeoffAndLand`
 
