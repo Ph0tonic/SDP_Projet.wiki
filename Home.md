@@ -5,4 +5,5 @@ Welcome to our project wiki.
 - [Setting up everything 👍](Setting-everything-up)
 - [Configuration of CirrusCi 📚](CirrusCi)
 - [Java example of mavlink library 🚀](Java-Example)
+- [Android example of mavlink library 📴](Java-Example)
 - [Sign in method ✌️](Sign-in)
