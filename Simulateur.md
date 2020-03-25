@@ -1,3 +1,5 @@
+**For Additional info only, to get started see [HERE](Setting-everything-up)**
+
 ## Infos utiles pour l'installation du simulateur
 
 1. Installer QGroundControl (on l'appelle "QGC"): http://qgroundcontrol.com/
