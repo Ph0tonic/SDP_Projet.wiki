@@ -25,7 +25,7 @@ We use PX4 in headless mode in a docker container.
 ## Installing the MavLink server
 Go to https://github.com/mavlink/mavsdk/releases and download the server that suits your machine.
 
-# Making the setup run
+# Running everything
 
 1. Run QGC: simply launch the program.
 2. Run PX4 
