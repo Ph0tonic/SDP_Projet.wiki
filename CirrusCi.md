@@ -10,7 +10,7 @@ The previous CI/CD plateform we used "Travis" doesn't offer this possibility yet
 
 First create the file `.cirrus.yml` and then copy past the following code :
 
-**NOTE :** The script `create_mavsdk_server_script` is not neccesery and you can discard it. It specific for our project as we need to run an instance of `mavsdk_server` for our tests.
+**NOTE :** The script `create_mavsdk_server_script` is not neccesery and you can discard it. It is specific for our project as we need to run an instance of `mavsdk_server` for our tests.
 
 ```yml
 connected_check_task:
