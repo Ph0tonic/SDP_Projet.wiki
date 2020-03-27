@@ -8,7 +8,9 @@ The previous CI/CD plateform we used "Travis" doesn't offer this possibility yet
 
 # Tutorial to configure it
 
-First create the file `.cirrus.yml` and then copy past the following code:
+First create the file `.cirrus.yml` and then copy past the following code :
+
+**NOTE :** The script `create_mavsdk_server_script` is not neccesery and you can discard it. It specific for our project as we need to run an instance of `mavsdk_server` for our tests.
 
 ```yml
 connected_check_task:
@@ -23,10 +25,16 @@ connected_check_task:
     kvm: true
     cpu: 8
     memory: 24G
+  create_mavsdk_server_script:
+    - curl -L https://github.com/mavlink/MAVSDK/releases/download/v0.24.0/mavsdk_server_manylinux1-x64 > ./mavsdk_server_manylinux1-x64
+    - chmod +x ./mavsdk_server_manylinux1-x64
+    - ./mavsdk_server_manylinux1-x64 -p 50051 &
   create_device_script:
     echo no | avdmanager create avd --force --name "api-${API_LEVEL}" --abi "${TARGET}/${ARCH}" --package "system-images;android-${API_LEVEL};${TARGET};${ARCH}"
   start_emulator_background_script:
     $ANDROID_HOME/emulator/emulator -avd "api-${API_LEVEL}" -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+  gradle_build_script:
+    ./gradlew build
   wait_for_emulator_script:
     adb wait-for-device shell 'while [[ -z $(getprop sys.boot_completed) ]]; do sleep 3; done; input keyevent 82'
   disable_animations_script: |
@@ -38,7 +46,7 @@ connected_check_task:
     - chmod +x ./cc-test-reporter
     - ./cc-test-reporter before-build
   run_instrumented_tests_script:
-    ./gradlew build connectedCheck jacocoTestReport
+    ./gradlew connectedCheck jacocoTestReport
   report_codeclimate_script:
     # Report test coverage to Code Climate
     - export JACOCO_SOURCE_PATH=app/src/main/java/
@@ -46,7 +54,10 @@ connected_check_task:
     - ./cc-test-reporter upload-coverage
 ```
 
+As ou can see, we optimized our build process by running the build of our project before waiting for our emulator to start. This rearrange make us spare almost one minute(the time for the emulator to start).
+
 ## Code Climate
+
 This code is configure to use CodeClimate. In order to configure the `CodeClimate Repport Key` you need to go to https://cirrus-ci.com/ and then in your corresponding repo.
 
 There you can access to settings and encrypt some values. The things you need to do is to past your acces code of CodeClimate and encrypt it. Once you have your new string which should respect this format `ENCRYPTED[437c27bfb64040626acf7f420701b9391f80e46bcdc9b1a11f5a8a8ed35ee5f66576f7289bb71ff7e18c822219e8a620]` then replace the value of the variable `CC_TEST_REPORTER_ID` in `.cirrus.yml` with you own generated key.
