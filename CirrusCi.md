@@ -83,4 +83,4 @@ org.gradle.parallel=true
 #org.gradle.configureondemand=true
 ```
 
-Ths last property may not be relevant for all projects.
+The last property may not be relevant for all projects.
