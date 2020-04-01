@@ -29,7 +29,7 @@ Go to https://github.com/mavlink/mavsdk/releases and download the server that su
 
 1. Run QGC: simply launch the program.
 2. Run PX4 
-   - On Linux: `docker run --rm -it jonasvautherin/px4-gazebo-headless:latest`
+   - On Linux: `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest`
    - On Windows with docker: `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest`
    - On Windows with docker toolbox: `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest 10.0.2.2 10.0.2.2`
 3. Run the MavLink server on port 50051: `./mavsdk_server* -p 50051`. Note that the name of the mavsdk server might be slightly different than in this example.
