@@ -6,6 +6,8 @@ The "problem" with this product is that it uses some c++ code internally and the
 
 The previous CI/CD plateform we used "Travis" doesn't offer this possibility yet and therefore it was not possible for us to test our which represent a big part of our project. The solution we have found is to use CirrusCI, this CI/CD doesn't have this restriction and there for enable us to fully test our code which is what we wanted.
 
+One more advantage of this technology is that it offer the possibility to have lint warnings directly on GitHub during pull requests ([Twitter announce](https://twitter.com/cirrus_labs/status/1244644050646556675)).
+
 # Tutorial to configure it
 
 First create the file `.cirrus.yml` and then copy past the following code :
@@ -52,9 +54,26 @@ connected_check_task:
     - export JACOCO_SOURCE_PATH=app/src/main/java/
     - ./cc-test-reporter format-coverage ./app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml --input-type jacoco
     - ./cc-test-reporter upload-coverage
+
+android_lint_task:
+  container:
+    image: cirrusci/android-sdk:29
+    cpu: 4
+    memory: 10G
+  name: Android Lint
+  lint_script: ./gradlew lintDebug
+  always:
+    android-lint_artifacts:
+      path: ./app/build/reports/lint-results-debug.xml
+      type: text/xml
+      format: android-lint
 ```
 
 As ou can see, we optimized our build process by running the build of our project before waiting for our emulator to start. This rearrange make us spare almost one minute(the time for the emulator to start).
+
+## Linter
+
+The second part of `cirrus.yml` configure a task which is going to run the linter. Once this is configure, you will automatically have the linter's feedback in GitHub. To see thoses feedback go to `Files changed`.
 
 ## Code Climate
 
