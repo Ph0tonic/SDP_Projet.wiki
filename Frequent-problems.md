@@ -1,4 +1,4 @@
-# My tests all pass individually but fail when run together
+## My tests all pass individually but fail when run together
 
 Verify that you run the mavsdk server during tests. If it is not running the app will try to connect to it and the connection will fail after some time, interrupting the tests.
 
