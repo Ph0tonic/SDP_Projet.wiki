@@ -1,18 +1,18 @@
 ch.epfl.sdp
-+ drone  
+* drone  
   connection and state of the drone
-+ map  
+* map  
   map and mapbox utils
-+ mission  
+* mission  
   missionBuilder and overflight strategies
-+ searchArea  
+* searchArea  
   areas and their builders, for use in strategies
-+ ui
-+ + home  
+* ui
+  * home  
     TODO
-+ + maps  
+  * maps  
     TODO
-+ + mapsManaging  
+  * mapsManaging  
     TODO
-+ utils  
+* utils  
   Different tools and utils
