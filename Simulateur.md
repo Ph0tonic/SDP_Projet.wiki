@@ -58,4 +58,4 @@ Une fois compris ça, normalement ça devrait être clair quelle est la différe
 
 ## Mavsdk-server on Android
 
-There exist a java library `mavsdk-server` which allow to run an instance of mavsdk-server on an android devices. However, only `arm64-v8a` devices are currently supported. The code necessary to run it has be written in the file `Drone.kt` and commented. Once you have the right device, then just uncomment this code to enable an instance of mavsdk-server to tun begind the scene.
+There exist a java library `mavsdk-server` which allow to run an instance of mavsdk-server on an android devices. However, only `arm64-v8a` devices are currently supported. The code necessary to run it has be written in the file `Drone.kt` and commented. Once you have the right device, then just uncomment this code to enable an instance of mavsdk-server to run behind the scene.
