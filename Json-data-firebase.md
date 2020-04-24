@@ -1,44 +1,44 @@
 ```json
 {
-  groups:{
-    1:{
-      group_name: "Zinal",
-      base_location:{
-        latitude: 12,
-        longitude: 12
+  "groups":{
+    "1":{
+      "group_name": "Zinal",
+      "base_location":{
+        "latitude": 12,
+        "longitude": 12
       },
-      search_location:{
-        latitude: 12,
-        longitude: 12
+      "search_location":{
+        "latitude": 12,
+        "longitude": 12
       },
-      heatmap: {
+      "heatmap": {
         //... TODO see
       },
-      markers: [
+      "markers": [
         {
-          id:1,
-          latitude: 12,
-          longitude: 12
+          "id":1,
+          "latitude": 12,
+          "longitude": 12
         },
         {
-          id:2,
-          latitude: 12,
-          longitude: 12
+          "id":2,
+          "latitude": 12,
+          "longitude": 12
         }
       ],
       //whitelist emails
-      operators: [ // Or google id it exist
+      "operators": [ // Or google id it exist
         'test@gmail.com',
         'yep@bluewin.ch'
       ],
       //whitelist emails
-      rescuers: [ // Or google id it exist
+      "rescuers": [ // Or google id it exist
         'test@gmail.com',
         'yep@bluewin.ch'
       ]
     },
-    2:{
-      group_name: "Verbier",
+    "2":{
+      "group_name": "Verbier",
     }
   }
 }
