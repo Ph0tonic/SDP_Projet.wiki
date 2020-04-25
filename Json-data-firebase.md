@@ -1,4 +1,6 @@
-## V2
+## V2 - Flattened
+
+- https://firebase.google.com/docs/database/android/structure-data
 
 ```json
 {
