@@ -36,7 +36,7 @@ Une fois compris ça, normalement ça devrait être clair quelle est la différe
 
 ### Avec Docker (Windows Pro ou entreprise)
 
-`docker run --rm -it jonasvautherin/px4-gazebo-headless:latest`
+`docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest`
 
 ### Avec Docker Toolbox (version obsolète, mais Docker n'est plus que supporté sur Windows Pro)
 
