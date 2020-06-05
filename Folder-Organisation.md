@@ -20,6 +20,7 @@ ch.epfl.sdp
     map ui and offline maps ui
   * search_group
     groups selections/deletions
-  Main Activity
+  
+   Main Activity
 * utils  
   Different tools and utils
