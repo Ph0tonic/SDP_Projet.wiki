@@ -28,8 +28,9 @@ Go to https://github.com/mavlink/mavsdk/releases and download the server that su
 # Running everything
  #### Important : 
  In the first release, the MAVSDK server is running directly on the phone and needs to be paired with PX4 otherwise the application won't work.  It requires a slight modification on the PX4 running command : 
-   - `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest >YOUR_IP<`
-where YOUR_IP is the phone'is where the application is running
+   - `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest $YOUR_IP`
+where _YOUR_IP_ is the phone'is where the application is running.
+Note that the point 3 below is no more required.
 
 1. Run QGC: simply launch the program.
 2. Run PX4 
