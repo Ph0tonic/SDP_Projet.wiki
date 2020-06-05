@@ -26,11 +26,6 @@ We use PX4 in headless mode in a docker container.
 Go to https://github.com/mavlink/mavsdk/releases and download the server that suits your machine.
 
 # Running everything
- #### Important : 
- In the first release, the MAVSDK server is running directly on the phone and needs to be paired with PX4 otherwise the application won't work.  It requires a slight modification on the PX4 running command : 
-   - `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest $YOUR_IP`
-where _YOUR_IP_ is the phone'ip where the application is running.
-Note that the point 3 below is no more required.
 
 1. Run QGC: simply launch the program.
 2. Run PX4 
@@ -39,3 +34,9 @@ Note that the point 3 below is no more required.
    - On Windows with docker toolbox: `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest 10.0.2.2 10.0.2.2`
 3. Run the MavLink server on port 50051: `./mavsdk_server* -p 50051`. Note that the name of the mavsdk server might be slightly different than in this example.
 4. Run our app
+
+ #### Important : 
+ In the first release, the MAVSDK server is running directly on the phone and needs to be paired with PX4 otherwise the application won't work.  It requires a slight modification on the PX4 running command : 
+   - `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest $YOUR_IP`
+where _YOUR_IP_ is the phone'ip where the application is running.
+Note that the point 3 below is no more required.
