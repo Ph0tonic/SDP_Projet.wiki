@@ -40,3 +40,5 @@ Go to https://github.com/mavlink/mavsdk/releases and download the server that su
    - `docker run --rm -it -p 8554:8554 jonasvautherin/px4-gazebo-headless:latest YOUR_IP`
 where `YOUR_IP` is the phone'ip where the application is running.
 Note that point 3 above is no more required.
+
+⚠️ Be sure that your smartphone is on the same local network than your docker setup !
